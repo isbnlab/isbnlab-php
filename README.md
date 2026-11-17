@@ -36,9 +36,7 @@ echo $book->getTitle(), "\n";                  // The Gathering Storm
 echo $book->getAuthors()[0]->getName(), "\n";  // Robert Jordan
 echo $book->getPublishDate()?->format('Y'), "\n";
 
-foreach ($book->getOtherEditions() ?? [] as $edition) {
-    echo $edition->getIsbn13(), ' ', $edition->getTitle(), "\n";
-}
+echo $book->getOtherEditionsCount(), " other editions\n";
 ```
 
 Many fields are empty for some books, so every getter can return `null`.
@@ -52,6 +50,33 @@ $authorId = $book->getAuthors()[0]->getId();
 $author = (new AuthorsApi(new Client(), $config))->getAuthor((string) $authorId);
 
 echo $author->getBio(), "\n";
+```
+
+## Fields that depend on your plan
+
+A book lookup lists the other editions (`getOtherEditions()`, `getPreviousEdition()`, `getNextEdition()`) on the Pro plan. On the Free and Standard plans those fields are empty, `getOtherEditionsCount()` still gives the number of other editions, and two response headers name what was left out: `X-Plan-Restricted-Fields` lists the fields and `X-Plan-Upgrade` links to the plans. `PlanRestriction` reads them from a `...WithHttpInfo()` call:
+
+```php
+use ISBNLab\PlanRestriction;
+
+[$book, , $headers] = $books->getBookByIsbnWithHttpInfo('9780765302304');
+
+if (PlanRestriction::isRestricted($headers, 'otherEditions')) {
+    echo $book->getOtherEditionsCount(), ' other editions; see ', PlanRestriction::upgradeUrl($headers), "\n";
+} else {
+    foreach ($book->getOtherEditions() ?? [] as $edition) {
+        echo $edition->getIsbn13(), ' ', $edition->getTitle(), "\n";
+    }
+}
+```
+
+`PlanRestriction::fields($headers)` returns every field that was left out, for example `['otherEditions', 'previousEdition', 'nextEdition']`, or `[]` when the response is complete.
+
+A cover lookup (Standard or Pro) gives each cover image's URL in `getCovers()`, and in `getSizes()` the same image 200, 400 and 800 pixels wide (`getW200()`, `getW400()`, `getW800()`); a width is `null` when that size is not available.
+
+```php
+$cover = $books->getBookCoverByIsbn('9780765302304');
+echo $cover->getSizes()[0]->getW400(), "\n";  // https://covers.isbnlab.com/w400/9780765302304.jpg
 ```
 
 ## Errors

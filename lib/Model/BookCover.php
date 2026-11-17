@@ -59,7 +59,8 @@ class BookCover implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'isbn13' => 'string',
-        'covers' => 'string[]'
+        'covers' => 'string[]',
+        'sizes' => '\ISBNLab\Model\CoverSize[]'
     ];
 
     /**
@@ -71,7 +72,8 @@ class BookCover implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'isbn13' => null,
-        'covers' => null
+        'covers' => null,
+        'sizes' => null
     ];
 
     /**
@@ -81,7 +83,8 @@ class BookCover implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'isbn13' => true,
-        'covers' => true
+        'covers' => true,
+        'sizes' => true
     ];
 
     /**
@@ -171,7 +174,8 @@ class BookCover implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'isbn13' => 'isbn13',
-        'covers' => 'covers'
+        'covers' => 'covers',
+        'sizes' => 'sizes'
     ];
 
     /**
@@ -181,7 +185,8 @@ class BookCover implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'isbn13' => 'setIsbn13',
-        'covers' => 'setCovers'
+        'covers' => 'setCovers',
+        'sizes' => 'setSizes'
     ];
 
     /**
@@ -191,7 +196,8 @@ class BookCover implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'isbn13' => 'getIsbn13',
-        'covers' => 'getCovers'
+        'covers' => 'getCovers',
+        'sizes' => 'getSizes'
     ];
 
     /**
@@ -253,6 +259,7 @@ class BookCover implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('isbn13', $data ?? [], null);
         $this->setIfExists('covers', $data ?? [], null);
+        $this->setIfExists('sizes', $data ?? [], null);
     }
 
     /**
@@ -361,6 +368,40 @@ class BookCover implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['covers'] = $covers;
+
+        return $this;
+    }
+
+    /**
+     * Gets sizes
+     *
+     * @return \ISBNLab\Model\CoverSize[]|null
+     */
+    public function getSizes()
+    {
+        return $this->container['sizes'];
+    }
+
+    /**
+     * Sets sizes
+     *
+     * @param \ISBNLab\Model\CoverSize[]|null $sizes sizes
+     *
+     * @return self
+     */
+    public function setSizes($sizes)
+    {
+        if (is_null($sizes)) {
+            array_push($this->openAPINullablesSetToNull, 'sizes');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('sizes', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['sizes'] = $sizes;
 
         return $this;
     }

@@ -18,6 +18,7 @@ use ISBNLab\Api\SubjectsApi;
 use ISBNLab\ApiException;
 use ISBNLab\Configuration;
 use ISBNLab\Model;
+use ISBNLab\PlanRestriction;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 
@@ -48,6 +49,45 @@ final class ClientTest extends TestCase
         self::assertInstanceOf(Model\IsbnDetails::class, $book->getIsbnModel());
     }
 
+    public function testTheEditionCountComesWithEveryBook(): void
+    {
+        $book = (new BooksApi($this->client('book.json'), $this->config()))->getBookByIsbn('9780765302304');
+
+        self::assertSame(count($book->getOtherEditions()), $book->getOtherEditionsCount());
+    }
+
+    public function testAPlanWithoutEditionLinksGetsTheCountAndTheRestrictionHeaders(): void
+    {
+        $response = new Response(200, [
+            'Content-Type' => 'application/json',
+            // Lowercase, as they arrive over HTTP/2.
+            'x-plan-restricted-fields' => 'otherEditions, previousEdition, nextEdition',
+            'x-plan-upgrade' => 'https://www.isbnlab.com/pricing',
+        ], (string) file_get_contents(__DIR__.'/fixtures/book-free.json'));
+
+        [$book, $status, $headers] = (new BooksApi($this->client(null, $response), $this->config()))
+            ->getBookByIsbnWithHttpInfo('9780765302304');
+
+        self::assertSame(200, $status);
+        self::assertNull($book->getOtherEditions());
+        self::assertNull($book->getPreviousEdition());
+        self::assertNull($book->getNextEdition());
+        self::assertSame(2, $book->getOtherEditionsCount());
+        self::assertSame(['otherEditions', 'previousEdition', 'nextEdition'], PlanRestriction::fields($headers));
+        self::assertTrue(PlanRestriction::isRestricted($headers, 'otherEditions'));
+        self::assertFalse(PlanRestriction::isRestricted($headers, 'title'));
+        self::assertSame('https://www.isbnlab.com/pricing', PlanRestriction::upgradeUrl($headers));
+    }
+
+    public function testAFullResponseHasNoRestrictedFields(): void
+    {
+        [, , $headers] = (new BooksApi($this->client('book.json'), $this->config()))->getBookByIsbnWithHttpInfo('9780765302304');
+
+        self::assertSame([], PlanRestriction::fields($headers));
+        self::assertNull(PlanRestriction::upgradeUrl($headers));
+        self::assertSame(['nextEdition'], PlanRestriction::fields(['X-Plan-Restricted-Fields' => ['nextEdition']]));
+    }
+
     public function testABookWithMostFieldsEmptyStillLoads(): void
     {
         $book = (new BooksApi($this->client('book-sparse.json'), $this->config()))->getBookByIsbn('9780000000002');
@@ -73,6 +113,17 @@ final class ClientTest extends TestCase
         $cover = (new BooksApi($this->client('book-cover.json'), $this->config()))->getBookCoverByIsbn('9780765302304');
         $this->assertRequest('/api/book/cover/isbn/9780765302304');
         self::assertStringStartsWith('https://', $cover->getCovers()[0]);
+        self::assertContainsOnlyInstancesOf(Model\CoverSize::class, $cover->getSizes());
+        self::assertCount(count($cover->getCovers()), $cover->getSizes());
+        self::assertSame($cover->getCovers()[0], $cover->getSizes()[0]->getUrl());
+        self::assertStringStartsWith('https://', $cover->getSizes()[0]->getW200());
+        self::assertSame('https://covers.isbnlab.com/w800/9780765302304-01.jpg', $cover->getSizes()[1]->getW800());
+
+        $elsewhere = (new BooksApi($this->client('book-cover-elsewhere.json'), $this->config()))->getBookCoverByIsbn('9780765302304');
+        self::assertSame('https://example.com/elsewhere.jpg', $elsewhere->getSizes()[1]->getUrl());
+        self::assertNull($elsewhere->getSizes()[1]->getW200());
+        self::assertNull($elsewhere->getSizes()[1]->getW400());
+        self::assertNull($elsewhere->getSizes()[1]->getW800());
 
         $editions = (new BooksApi($this->client('book-editions.json'), $this->config()))->getEditionsByIsbn('9780765302304');
         $this->assertRequest('/api/editions/isbn/9780765302304');

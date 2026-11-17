@@ -41,5 +41,6 @@ Name | Type | Description | Notes
 **languagesCount** | **int** |  | [optional]
 **link** | **string** |  | [optional]
 **isbnModel** | [**\ISBNLab\Model\IsbnDetails**](IsbnDetails.md) |  | [optional]
+**otherEditionsCount** | **int** |  | [optional] [readonly]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

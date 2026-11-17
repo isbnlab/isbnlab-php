@@ -94,7 +94,8 @@ class Book implements ModelInterface, ArrayAccess, \JsonSerializable
         'estimatedReadTime' => 'int',
         'languagesCount' => 'int',
         'link' => 'string',
-        'isbnModel' => '\ISBNLab\Model\IsbnDetails'
+        'isbnModel' => '\ISBNLab\Model\IsbnDetails',
+        'otherEditionsCount' => 'int'
     ];
 
     /**
@@ -141,7 +142,8 @@ class Book implements ModelInterface, ArrayAccess, \JsonSerializable
         'estimatedReadTime' => null,
         'languagesCount' => null,
         'link' => null,
-        'isbnModel' => null
+        'isbnModel' => null,
+        'otherEditionsCount' => null
     ];
 
     /**
@@ -186,7 +188,8 @@ class Book implements ModelInterface, ArrayAccess, \JsonSerializable
         'estimatedReadTime' => true,
         'languagesCount' => true,
         'link' => true,
-        'isbnModel' => true
+        'isbnModel' => true,
+        'otherEditionsCount' => true
     ];
 
     /**
@@ -311,7 +314,8 @@ class Book implements ModelInterface, ArrayAccess, \JsonSerializable
         'estimatedReadTime' => 'estimatedReadTime',
         'languagesCount' => 'languagesCount',
         'link' => 'link',
-        'isbnModel' => 'isbnModel'
+        'isbnModel' => 'isbnModel',
+        'otherEditionsCount' => 'otherEditionsCount'
     ];
 
     /**
@@ -356,7 +360,8 @@ class Book implements ModelInterface, ArrayAccess, \JsonSerializable
         'estimatedReadTime' => 'setEstimatedReadTime',
         'languagesCount' => 'setLanguagesCount',
         'link' => 'setLink',
-        'isbnModel' => 'setIsbnModel'
+        'isbnModel' => 'setIsbnModel',
+        'otherEditionsCount' => 'setOtherEditionsCount'
     ];
 
     /**
@@ -401,7 +406,8 @@ class Book implements ModelInterface, ArrayAccess, \JsonSerializable
         'estimatedReadTime' => 'getEstimatedReadTime',
         'languagesCount' => 'getLanguagesCount',
         'link' => 'getLink',
-        'isbnModel' => 'getIsbnModel'
+        'isbnModel' => 'getIsbnModel',
+        'otherEditionsCount' => 'getOtherEditionsCount'
     ];
 
     /**
@@ -517,6 +523,7 @@ class Book implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('languagesCount', $data ?? [], null);
         $this->setIfExists('link', $data ?? [], null);
         $this->setIfExists('isbnModel', $data ?? [], null);
+        $this->setIfExists('otherEditionsCount', $data ?? [], null);
     }
 
     /**
@@ -1828,6 +1835,40 @@ class Book implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['isbnModel'] = $isbnModel;
+
+        return $this;
+    }
+
+    /**
+     * Gets otherEditionsCount
+     *
+     * @return int|null
+     */
+    public function getOtherEditionsCount()
+    {
+        return $this->container['otherEditionsCount'];
+    }
+
+    /**
+     * Sets otherEditionsCount
+     *
+     * @param int|null $otherEditionsCount otherEditionsCount
+     *
+     * @return self
+     */
+    public function setOtherEditionsCount($otherEditionsCount)
+    {
+        if (is_null($otherEditionsCount)) {
+            array_push($this->openAPINullablesSetToNull, 'otherEditionsCount');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('otherEditionsCount', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['otherEditionsCount'] = $otherEditionsCount;
 
         return $this;
     }

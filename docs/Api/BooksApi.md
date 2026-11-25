@@ -9,6 +9,7 @@ All URIs are relative to https://www.isbnlab.com, except if the operation define
 | [**getBookByIsbn()**](BooksApi.md#getBookByIsbn) | **GET** /api/book/isbn/{isbn} | Look up a book by ISBN-10 or ISBN-13. |
 | [**getBookCoverByAsin()**](BooksApi.md#getBookCoverByAsin) | **GET** /api/book/cover/asin/{asin} | Get the cover image URLs for a book by ASIN. |
 | [**getBookCoverByIsbn()**](BooksApi.md#getBookCoverByIsbn) | **GET** /api/book/cover/isbn/{isbn} | Get the cover image URLs for a book by ISBN. |
+| [**getBooksByIsbns()**](BooksApi.md#getBooksByIsbns) | **POST** /api/batch/book | Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call. |
 | [**getEditionsByAsin()**](BooksApi.md#getEditionsByAsin) | **GET** /api/editions/asin/{asin} | Get every other edition of a book by ASIN. |
 | [**getEditionsByIsbn()**](BooksApi.md#getEditionsByIsbn) | **GET** /api/editions/isbn/{isbn} | Get every other edition of a book by ISBN. |
 | [**searchBooks()**](BooksApi.md#searchBooks) | **GET** /api/search/book/{query} | Search books by title, subtitle, author or ISBN. |
@@ -323,6 +324,64 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getBooksByIsbns()`
+
+```php
+getBooksByIsbns($bookBatchRequest): \ISBNLab\Model\Book[]
+```
+
+Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: Token
+$config = ISBNLab\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ISBNLab\Api\BooksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$bookBatchRequest = new \ISBNLab\Model\BookBatchRequest(); // \ISBNLab\Model\BookBatchRequest | ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call.
+
+try {
+    $result = $apiInstance->getBooksByIsbns($bookBatchRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling BooksApi->getBooksByIsbns: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **bookBatchRequest** | [**\ISBNLab\Model\BookBatchRequest**](../Model/BookBatchRequest.md)| ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call. | |
+
+### Return type
+
+[**\ISBNLab\Model\Book[]**](../Model/Book.md)
+
+### Authorization
+
+[Token](../../README.md#Token)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

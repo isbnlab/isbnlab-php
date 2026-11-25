@@ -90,6 +90,9 @@ class BooksApi
         'getBookCoverByIsbn' => [
             'application/json',
         ],
+        'getBooksByIsbns' => [
+            'application/json',
+        ],
         'getEditionsByAsin' => [
             'application/json',
         ],
@@ -1526,6 +1529,277 @@ class BooksApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getBooksByIsbns
+     *
+     * Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
+     *
+     * @param  \ISBNLab\Model\BookBatchRequest $bookBatchRequest ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBooksByIsbns'] to see the possible values for this operation
+     *
+     * @throws \ISBNLab\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ISBNLab\Model\Book[]
+     */
+    public function getBooksByIsbns($bookBatchRequest, string $contentType = self::contentTypes['getBooksByIsbns'][0])
+    {
+        list($response) = $this->getBooksByIsbnsWithHttpInfo($bookBatchRequest, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getBooksByIsbnsWithHttpInfo
+     *
+     * Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
+     *
+     * @param  \ISBNLab\Model\BookBatchRequest $bookBatchRequest ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBooksByIsbns'] to see the possible values for this operation
+     *
+     * @throws \ISBNLab\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ISBNLab\Model\Book[], HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getBooksByIsbnsWithHttpInfo($bookBatchRequest, string $contentType = self::contentTypes['getBooksByIsbns'][0])
+    {
+        $request = $this->getBooksByIsbnsRequest($bookBatchRequest, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\ISBNLab\Model\Book[]',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\ISBNLab\Model\Book[]',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ISBNLab\Model\Book[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getBooksByIsbnsAsync
+     *
+     * Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
+     *
+     * @param  \ISBNLab\Model\BookBatchRequest $bookBatchRequest ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBooksByIsbns'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBooksByIsbnsAsync($bookBatchRequest, string $contentType = self::contentTypes['getBooksByIsbns'][0])
+    {
+        return $this->getBooksByIsbnsAsyncWithHttpInfo($bookBatchRequest, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getBooksByIsbnsAsyncWithHttpInfo
+     *
+     * Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
+     *
+     * @param  \ISBNLab\Model\BookBatchRequest $bookBatchRequest ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBooksByIsbns'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBooksByIsbnsAsyncWithHttpInfo($bookBatchRequest, string $contentType = self::contentTypes['getBooksByIsbns'][0])
+    {
+        $returnType = '\ISBNLab\Model\Book[]';
+        $request = $this->getBooksByIsbnsRequest($bookBatchRequest, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getBooksByIsbns'
+     *
+     * @param  \ISBNLab\Model\BookBatchRequest $bookBatchRequest ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBooksByIsbns'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getBooksByIsbnsRequest($bookBatchRequest, string $contentType = self::contentTypes['getBooksByIsbns'][0])
+    {
+
+        // verify the required parameter 'bookBatchRequest' is set
+        if ($bookBatchRequest === null || (is_array($bookBatchRequest) && count($bookBatchRequest) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $bookBatchRequest when calling getBooksByIsbns'
+            );
+        }
+
+
+        $resourcePath = '/api/batch/book';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($bookBatchRequest)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($bookBatchRequest));
+            } else {
+                $httpBody = $bookBatchRequest;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

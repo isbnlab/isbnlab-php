@@ -7,6 +7,7 @@ docs/Api/SubjectsApi.md
 docs/Model/Author.md
 docs/Model/AuthorPhoto.md
 docs/Model/Book.md
+docs/Model/BookBatchRequest.md
 docs/Model/BookCover.md
 docs/Model/BookEditions.md
 docs/Model/Category.md
@@ -40,6 +41,7 @@ lib/HeaderSelector.php
 lib/Model/Author.php
 lib/Model/AuthorPhoto.php
 lib/Model/Book.php
+lib/Model/BookBatchRequest.php
 lib/Model/BookCover.php
 lib/Model/BookEditions.php
 lib/Model/Category.php

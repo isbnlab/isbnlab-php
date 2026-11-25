@@ -79,6 +79,48 @@ final class ClientTest extends TestCase
         self::assertSame('https://www.isbnlab.com/pricing', PlanRestriction::upgradeUrl($headers));
     }
 
+    public function testGetBooksByIsbnsPostsTheIsbnsAndReturnsTheBooksFound(): void
+    {
+        $books = (new BooksApi($this->client('books-batch.json'), $this->config()))->getBooksByIsbns(
+            new Model\BookBatchRequest(['isbns' => ['9780765302304', '978-0-00-000000-2', '9781234567897']]),
+        );
+
+        $this->assertRequest('/api/batch/book', method: 'POST');
+        $request = $this->history[0]['request'];
+        self::assertSame('application/json', $request->getHeaderLine('Content-Type'));
+        self::assertSame(['isbns' => ['9780765302304', '978-0-00-000000-2', '9781234567897']], json_decode((string) $request->getBody(), true));
+
+        // Misses are left out, so match by ISBN, not by position.
+        self::assertCount(2, $books);
+        self::assertContainsOnlyInstancesOf(Model\Book::class, $books);
+        self::assertSame('9780765302304', $books[0]->getIsbn13());
+        self::assertSame('9780000000002', $books[1]->getIsbn13());
+        self::assertNull($books[0]->getOtherEditions());
+        self::assertSame(2, $books[0]->getOtherEditionsCount());
+    }
+
+    public function testGetBooksByIsbnsSendsInclude(): void
+    {
+        (new BooksApi($this->client('books-batch.json'), $this->config()))->getBooksByIsbns(
+            new Model\BookBatchRequest(['isbns' => ['9780765302304'], 'include' => ['otherEditions']]),
+        );
+
+        self::assertSame(
+            ['isbns' => ['9780765302304'], 'include' => ['otherEditions']],
+            json_decode((string) $this->history[0]['request']->getBody(), true),
+        );
+    }
+
+    public function testGetBooksByIsbnsAcceptsMoreIsbnsThanTheDocumentedMaximum(): void
+    {
+        // Internal tokens may send more than the public 500; the server does the limiting.
+        $isbns = array_fill(0, 1000, '9780765302304');
+        (new BooksApi($this->client(null, new Response(200, ['Content-Type' => 'application/json'], '[]')), $this->config()))
+            ->getBooksByIsbns(new Model\BookBatchRequest(['isbns' => $isbns]));
+
+        self::assertCount(1000, json_decode((string) $this->history[0]['request']->getBody(), true)['isbns']);
+    }
+
     public function testAFullResponseHasNoRestrictedFields(): void
     {
         [, , $headers] = (new BooksApi($this->client('book.json'), $this->config()))->getBookByIsbnWithHttpInfo('9780765302304');
@@ -187,10 +229,10 @@ final class ClientTest extends TestCase
         return new Client(['handler' => $stack]);
     }
 
-    private function assertRequest(string $path, string $query = ''): void
+    private function assertRequest(string $path, string $query = '', string $method = 'GET'): void
     {
         $request = $this->history[0]['request'];
-        self::assertSame('GET', $request->getMethod());
+        self::assertSame($method, $request->getMethod());
         self::assertSame('www.isbnlab.com', $request->getUri()->getHost());
         self::assertSame($path, $request->getUri()->getPath());
         if ('' !== $query) {

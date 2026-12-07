@@ -545,7 +545,7 @@ $apiInstance = new ISBNLab\Api\BooksApi(
     $config
 );
 $query = 'query_example'; // string | Search text
-$limit = 10; // int | Books per page, 1-100. Default 10.
+$limit = 10; // int | Books per page, 1-10. Default 10.
 $page = 1; // int | Page number, starting at 1. Default 1.
 $maxResults = 100; // int | Maximum number of results across all pages. Default 100.
 
@@ -562,7 +562,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **query** | **string**| Search text | |
-| **limit** | **int**| Books per page, 1-100. Default 10. | [optional] [default to 10] |
+| **limit** | **int**| Books per page, 1-10. Default 10. | [optional] [default to 10] |
 | **page** | **int**| Page number, starting at 1. Default 1. | [optional] [default to 1] |
 | **maxResults** | **int**| Maximum number of results across all pages. Default 100. | [optional] [default to 100] |
 

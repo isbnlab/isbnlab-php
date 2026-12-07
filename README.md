@@ -130,7 +130,7 @@ try {
 | `PublishersApi` | `getPublisher($id)`, `findPublisher($name)`, `getPublishersByPrefix($prefix)` | Standard |
 | `SubjectsApi` | `getSubject($id)`, `findSubject($name)` | Standard |
 | `GenresApi` | `getGenre($id)`, `findGenre($nameOrBisacCode)` | Standard |
-| `BooksApi` | `searchBooks($query, $limit, $page, $maxResults)` | Pro |
+| `BooksApi` | `searchBooks($query, $limit, $page, $maxResults)`: up to 10 books a page, as short records (id, ISBNs, work ID, title, authors, covers, link; other fields null); get full books with `getBookByIsbn()` or `getBooksByIsbns()` | Pro |
 | `BooksApi` | `getEditionsByIsbn($isbn)`, `getEditionsByAsin($asin)` | Pro |
 
 Every method also has an `...Async()` version that returns a Guzzle promise, and a `...WithHttpInfo()` version that also returns the status code and headers (for example the rate-limit headers).

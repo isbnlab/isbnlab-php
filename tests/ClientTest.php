@@ -150,6 +150,14 @@ final class ClientTest extends TestCase
         self::assertContainsOnlyInstancesOf(Model\Book::class, $books);
     }
 
+    public function testSearchBooksLeavesALargeLimitToTheServer(): void
+    {
+        // The API clamps limit to its public maximum; the client must not refuse a larger one.
+        (new BooksApi($this->client('book-search.json'), $this->config()))->searchBooks('gathering storm', 50);
+
+        $this->assertRequest('/api/search/book/gathering%20storm', 'limit=50&page=1&max_results=100');
+    }
+
     public function testBookCoverAndEditions(): void
     {
         $cover = (new BooksApi($this->client('book-cover.json'), $this->config()))->getBookCoverByIsbn('9780765302304');

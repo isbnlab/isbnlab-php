@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**id** | **int** |  | [optional] [readonly]
 **name** | **string** |  | [optional]
 **identifier** | **string** |  | [optional]
 **slug** | **string** |  | [optional]

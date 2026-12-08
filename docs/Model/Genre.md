@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**id** | **int** |  | [optional] [readonly]
 **bisacCode** | **string** |  | [optional]
 **name** | **string** |  | [optional]
 **editionCount** | **int** |  | [optional]

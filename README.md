@@ -127,11 +127,13 @@ try {
 | `BooksApi` | `getBookCoverByIsbn($isbn)`, `getBookCoverByAsin($asin)` | Standard |
 | `BooksApi` | `getBooksByIsbns($request)`: up to 25 ISBNs on Standard, 100 on Pro, 500 on Business | Standard |
 | `AuthorsApi` | `getAuthor($id)`, `findAuthor($name)` | Standard |
-| `PublishersApi` | `getPublisher($id)`, `findPublisher($name)`, `getPublishersByPrefix($prefix)` | Standard |
+| `PublishersApi` | `getPublisher($id)`, `findPublisher($name)`, `getPublishersByPrefix($prefix)`: a registrant prefix with or without hyphens (`978-0-7653`, `97807653`) or a whole ISBN; each publisher's `prefix` is the one matched | Standard |
 | `SubjectsApi` | `getSubject($id)`, `findSubject($name)` | Standard |
 | `GenresApi` | `getGenre($id)`, `findGenre($nameOrBisacCode)` | Standard |
 | `BooksApi` | `searchBooks($query, $limit, $page, $maxResults)`: up to 10 books a page, as short records (id, ISBNs, work ID, title, authors, covers, link; other fields null); get full books with `getBookByIsbn()` or `getBooksByIsbns()` | Pro |
 | `BooksApi` | `getEditionsByIsbn($isbn)`, `getEditionsByAsin($asin)` | Pro |
+
+The `find...()` methods return the one best match (the record with the most editions), with its `id`, so it can be followed to the `get...()` method of the same type.
 
 Every method also has an `...Async()` version that returns a Guzzle promise, and a `...WithHttpInfo()` version that also returns the status code and headers (for example the rate-limit headers).
 

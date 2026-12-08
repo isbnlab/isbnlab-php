@@ -165,7 +165,7 @@ $apiInstance = new ISBNLab\Api\PublishersApi(
     new GuzzleHttp\Client(),
     $config
 );
-$prefix = 'prefix_example'; // string | ISBN registrant prefix, for example 978-0-7653.
+$prefix = 'prefix_example'; // string | An ISBN registrant prefix such as 978-0-7653, with or without hyphens, or a whole ISBN.
 $page = 1; // int | The collection page number
 
 try {
@@ -180,7 +180,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **prefix** | **string**| ISBN registrant prefix, for example 978-0-7653. | |
+| **prefix** | **string**| An ISBN registrant prefix such as 978-0-7653, with or without hyphens, or a whole ISBN. | |
 | **page** | **int**| The collection page number | [optional] [default to 1] |
 
 ### Return type

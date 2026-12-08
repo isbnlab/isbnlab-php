@@ -185,20 +185,24 @@ final class ClientTest extends TestCase
         $author = (new AuthorsApi($this->client('author.json'), $this->config()))->findAuthor('Robert Jordan');
         $this->assertRequest('/api/author/search/Robert%20Jordan');
         self::assertSame('Robert Jordan', $author->getName());
+        self::assertSame(3705408, $author->getId());
         self::assertInstanceOf(Model\AuthorPhoto::class, $author->getPhotos()[0]);
         self::assertSame(330, $author->getPhotos()[0]->getWidth());
 
         $publishers = (new PublishersApi($this->client('publishers-by-prefix.json'), $this->config()))->getPublishersByPrefix('978-0-7653');
         $this->assertRequest('/api/publisher/prefix/978-0-7653');
         self::assertContainsOnlyInstancesOf(Model\Publisher::class, $publishers);
+        self::assertSame(151, $publishers[0]->getId());
 
         $subject = (new SubjectsApi($this->client('subject.json'), $this->config()))->getSubject('1');
         $this->assertRequest('/api/subject/1');
         self::assertNotNull($subject->getName());
+        self::assertSame(2604, $subject->getId());
 
         $genre = (new GenresApi($this->client('genre.json'), $this->config()))->findGenre('FIC009000');
         $this->assertRequest('/api/genre/search/FIC009000');
         self::assertNotNull($genre->getBisacCode());
+        self::assertSame(1495, $genre->getId());
     }
 
     public function testIsbnConversion(): void

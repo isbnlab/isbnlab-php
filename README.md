@@ -141,7 +141,7 @@ Reference for every method and model: [docs/](docs/). Field-by-field documentati
 
 ## Development
 
-`lib/` and `docs/` are generated from the API's [OpenAPI document](https://www.isbnlab.com/api/docs.jsonopenapi) with [OpenAPI Generator](https://openapi-generator.tech/), so changes to them are made in the generator and arrive with the next release; please open an issue rather than a pull request for those folders. `README.md`, `composer.json` and `tests/` are maintained by hand.
+`lib/` and `docs/` are generated from the API's [OpenAPI document](https://www.isbnlab.com/api/docs.jsonopenapi) with [OpenAPI Generator](https://openapi-generator.tech/), so changes to them are made in the generator and arrive with the next release; please open an issue rather than a pull request for those folders. `README.md`, `CHANGELOG.md`, `composer.json` and `tests/` are maintained by hand.
 
 ```bash
 composer install

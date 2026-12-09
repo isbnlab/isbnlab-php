@@ -192,7 +192,8 @@ final class ClientTest extends TestCase
         $publishers = (new PublishersApi($this->client('publishers-by-prefix.json'), $this->config()))->getPublishersByPrefix('978-0-7653');
         $this->assertRequest('/api/publisher/prefix/978-0-7653');
         self::assertContainsOnlyInstancesOf(Model\Publisher::class, $publishers);
-        self::assertSame(151, $publishers[0]->getId());
+        self::assertSame(5569, $publishers[0]->getId());
+        self::assertSame('978-0-7653', $publishers[0]->getPrefix());
 
         $subject = (new SubjectsApi($this->client('subject.json'), $this->config()))->getSubject('1');
         $this->assertRequest('/api/subject/1');

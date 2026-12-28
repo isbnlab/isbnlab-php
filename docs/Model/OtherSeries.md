@@ -11,5 +11,7 @@ Name | Type | Description | Notes
 **number** | **int** |  | [optional]
 **kind** | **string** |  | [optional]
 **parent** | [**\ISBNLab\Model\SeriesParent**](SeriesParent.md) |  | [optional]
+**previousBook** | [**\ISBNLab\Model\SeriesBook**](SeriesBook.md) |  | [optional]
+**nextBook** | [**\ISBNLab\Model\SeriesBook**](SeriesBook.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -49,6 +49,20 @@ final class ClientTest extends TestCase
         self::assertInstanceOf(Model\IsbnDetails::class, $book->getIsbnModel());
     }
 
+    public function testOtherSeriesCarryTheirPreviousAndNextBook(): void
+    {
+        $book = (new BooksApi($this->client('book.json'), $this->config()))->getBookByIsbn('9780765302304');
+        [$story, $companion] = $book->getSeries()->getOtherSeries();
+
+        self::assertInstanceOf(Model\SeriesBook::class, $story->getPreviousBook());
+        self::assertSame('9780312873073', $story->getPreviousBook()->getIsbn13());
+        self::assertSame(17, $story->getPreviousBook()->getNumber());
+        self::assertNull($story->getNextBook());
+        // Older records leave both out.
+        self::assertNull($companion->getPreviousBook());
+        self::assertNull($companion->getNextBook());
+    }
+
     public function testTheEditionCountComesWithEveryBook(): void
     {
         $book = (new BooksApi($this->client('book.json'), $this->config()))->getBookByIsbn('9780765302304');

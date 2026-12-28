@@ -2,6 +2,12 @@
 
 Releases of `isbnlab/isbnlab-php` (Packagist). Each version supports the ISBNLab API version given; the API's own changes are listed in its [documentation](https://www.isbnlab.com/api-information).
 
+## 0.7.0 (2026-12-28, API 2.3.0)
+
+Additions only, nothing renamed or removed.
+
+- Each entry in a book's `getOtherSeries()` has `previousBook` and `nextBook` (`getPreviousBook()`, `getNextBook()`): the `SeriesBook` before and after this one in that series, null when there is none.
+
 ## 0.6.0 (2026-12-08, API 2.2.0)
 
 Additions only, nothing renamed or removed.

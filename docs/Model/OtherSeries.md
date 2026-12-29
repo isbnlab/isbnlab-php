@@ -1,4 +1,4 @@
-# # OtherSeries
+# OtherSeries
 
 ## Properties
 

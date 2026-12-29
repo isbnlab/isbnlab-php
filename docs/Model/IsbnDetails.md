@@ -1,4 +1,4 @@
-# # IsbnDetails
+# IsbnDetails
 
 ## Properties
 

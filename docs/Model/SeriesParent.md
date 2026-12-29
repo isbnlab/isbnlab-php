@@ -1,4 +1,4 @@
-# # SeriesParent
+# SeriesParent
 
 ## Properties
 

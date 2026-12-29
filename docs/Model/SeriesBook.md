@@ -1,4 +1,4 @@
-# # SeriesBook
+# SeriesBook
 
 ## Properties
 

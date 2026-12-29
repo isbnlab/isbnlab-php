@@ -1,4 +1,4 @@
-# # BookBatchRequest
+# BookBatchRequest
 
 ## Properties
 

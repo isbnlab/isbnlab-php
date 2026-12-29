@@ -2,6 +2,14 @@
 
 Releases of `isbnlab/isbnlab-php` (Packagist). Each version supports the ISBNLab API version given; the API's own changes are listed in its [documentation](https://www.isbnlab.com/api-information).
 
+## 0.8.0 (2026-12-29, API 2.3.0)
+
+Generated with OpenAPI Generator 7.29.0 (before: 7.14.0).
+
+- An asynchronous call that fails without a response (no connection, a timeout) now rejects with an `ApiException` instead of a PHP error.
+- `Configuration` has `setCertFile()` and `setKeyFile()`, for a client certificate.
+- Nothing renamed or removed.
+
 ## 0.7.0 (2026-12-28, API 2.3.0)
 
 Additions only, nothing renamed or removed.

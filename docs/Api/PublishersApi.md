@@ -1,5 +1,7 @@
 # ISBNLab\PublishersApi
 
+Publishers and ISBN registrant prefixes.
+
 All URIs are relative to https://www.isbnlab.com, except if the operation defines another base path.
 
 | Method | HTTP request | Description |

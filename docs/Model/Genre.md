@@ -1,4 +1,4 @@
-# # Genre
+# Genre
 
 ## Properties
 

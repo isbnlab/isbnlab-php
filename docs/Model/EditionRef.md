@@ -1,4 +1,4 @@
-# # EditionRef
+# EditionRef
 
 ## Properties
 

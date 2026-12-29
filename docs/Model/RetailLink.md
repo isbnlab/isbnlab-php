@@ -1,4 +1,4 @@
-# # RetailLink
+# RetailLink
 
 ## Properties
 

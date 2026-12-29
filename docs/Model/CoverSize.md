@@ -1,4 +1,4 @@
-# # CoverSize
+# CoverSize
 
 ## Properties
 

@@ -1,4 +1,4 @@
-# # EntityRef
+# EntityRef
 
 ## Properties
 

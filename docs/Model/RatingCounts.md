@@ -1,4 +1,4 @@
-# # RatingCounts
+# RatingCounts
 
 ## Properties
 

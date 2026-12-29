@@ -1,4 +1,4 @@
-# # SubjectRef
+# SubjectRef
 
 ## Properties
 

@@ -1,4 +1,4 @@
-# # AuthorPhoto
+# AuthorPhoto
 
 ## Properties
 
